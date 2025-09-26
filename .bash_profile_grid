@@ -1,0 +1,32 @@
+# .bash_profile
+
+# Get the aliases and functions
+if [ -f ~/.bashrc ]; then
+        . ~/.bashrc
+fi
+
+# User specific environment and startup programs
+
+PATH=$PATH:$HOME/.local/bin:$HOME/bin
+
+ORACLE_SID=+ASM; export ORACLE_SID
+ORACLE_BASE=/u01/app/grid; export ORACLE_BASE
+ORACLE_HOME=/u01/app/grid/product/193; export ORACLE_HOME
+ORACLE_TERM=xterm; export ORACLE_TERM
+JAVA_HOME=/usr/bin/java; export JAVA_HOME
+TNS_ADMIN=$ORACLE_HOME/network/admin; export TNS_ADMIN
+
+PATH=.:${JAVA_HOME}/bin:${PATH}:$HOME/bin:$ORACLE_HOME/bin
+PATH=${PATH}:/usr/bin:/bin:/usr/local/bin
+export PATH
+
+umask 022
+
+alias ll='ls -la'
+alias sql="sqlplus '/ as sysasm'"
+alias oh='cd $ORACLE_HOME'
+alias na='cd $ORACLE_HOME/network/admin'
+alias sid='echo $ORACLE_SID'
+alias t='tail -f'
+alias pmon='ps -fea | grep pmon|grep -v grep'
+alias tns='ps -fea | grep tns|grep -v grep'
